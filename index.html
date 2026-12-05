@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tema 4 · Ruta de aprendizaje | Tecnologías de la Información</title>
+<meta name="description" content="Aprende el Tema 4 de Tecnologías de la Información (Internet, blogs y diseño de páginas web) con lecciones cortas, preguntas con respuesta inmediata y repasos por unidad.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#ffffff; --soft:#f4f6f9; --line:#e3e7ec; --line-2:#cfd6de;
+  --ink:#1d2733; --ink-2:#3f4b59; --ink-3:#5d6977;
+  --u1:#1c6fd1; --u1-d:#12519c; --u1-t:#e7f0fb; --u1-ink:#155bb0;
+  --u2:#f08a24; --u2-d:#b8620c; --u2-t:#fdf0e2; --u2-ink:#934a04;
+  --u3:#157a5c; --u3-d:#0c5641; --u3-t:#e2f3ec; --u3-ink:#116a4f;
+  --gold:#f5b800; --gold-d:#c48f00; --gold-t:#fff6d6;
+  --ok:#1a7f43; --ok-t:#dcf5e6; --bad:#b42318; --bad-t:#fde5e3;
+  --display:"Baloo 2", "Nunito", system-ui, sans-serif;
+  --body:"Nunito", system-ui, sans-serif;
+  --r:18px; --r-lg:24px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --mbar:60px; --tabs:68px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px;scrollbar-color:var(--line-2) var(--ground)}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);caret-color:var(--u1)}
+::selection{background:var(--gold-t);color:var(--ink)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px;border:3px solid var(--ground)}
+::-webkit-scrollbar-track{background:var(--ground)}
+:focus-visible{outline:3px solid var(--u1);outline-offset:3px;border-radius:12px}
+a{color:var(--u1-ink);text-underline-offset:3px;text-decoration-thickness:2px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+p{margin:0 0 14px}
+svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none}
+.skip:focus{top:16px}
+
+/* ---------- chunky controls ---------- */
+.btn{--c:var(--u1);--c-d:var(--u1-d);--fg:#fff;appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:16px;background:var(--c);color:var(--fg);font:800 16px/1 var(--body);letter-spacing:.02em;text-decoration:none;box-shadow:0 4px 0 var(--c-d);transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out),background-color 160ms var(--ease-out);-webkit-tap-highlight-color:transparent;user-select:none}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--c-d)}
+.btn[disabled]{--c:var(--line);--c-d:var(--line-2);--fg:var(--ink-3);cursor:not-allowed}
+.btn[disabled]:active{transform:none;box-shadow:0 4px 0 var(--c-d)}
+.btn.ghost{--c:var(--ground);--c-d:var(--line-2);--fg:var(--ink-2);border:2px solid var(--line-2)}
+.btn.gold{--c:var(--gold);--c-d:var(--gold-d);--fg:var(--ink)}
+.btn.ok{--c:var(--ok);--c-d:#0f5a2e}
+.btn.bad{--c:var(--bad);--c-d:#7f1810}
+.btn.wide{width:100%}
+@media (hover:hover){.btn:not([disabled]):hover{filter:brightness(1.06)}}
+
+/* ---------- app frame ---------- */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr) 330px;min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;border-right:2px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px;text-decoration:none;color:var(--ink)}
+.roundel{width:44px;height:44px;border-radius:14px;background:var(--u1);color:#fff;display:grid;place-items:center;font:800 20px/1 var(--display);box-shadow:0 3px 0 var(--u1-d);flex:none}
+.brand b{display:block;font:800 18px/1.1 var(--display)}
+.brand small{display:block;font:700 12px/1.3 var(--body);color:var(--ink-3)}
+.nav{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.nav a{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 14px;border-radius:14px;border:2px solid transparent;color:var(--ink-2);font:800 15px/1 var(--body);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;transition:background-color 160ms var(--ease-out)}
+.nav a[aria-current="true"]{background:var(--u1-t);border-color:#9ec3ee;color:var(--u1-ink)}
+@media (hover:hover){.nav a:hover{background:var(--soft)}}
+.rail-foot{margin-top:auto;padding:0 8px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+
+main{min-width:0;padding:28px 40px 80px}
+.col{max-width:620px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
+.card{border:2px solid var(--line);border-radius:var(--r);padding:20px}
+.card h2{font-size:22px;margin-bottom:12px}
+
+/* stats */
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:8px;font:800 17px/1 var(--display);color:var(--ink)}
+.stat .i{width:22px;height:22px}
+.stat.xp .i{color:var(--gold-d);fill:var(--gold);stroke:var(--gold-d);stroke-width:1.6}
+.stat.done .i{color:var(--ok)}
+.bars{display:flex;flex-direction:column;gap:14px;margin:16px 0 18px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font:700 14px/1.2 var(--body);color:var(--ink-2)}
+.bar-row b{font-weight:800;color:var(--ink)}
+.pill{grid-column:1/-1;height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.pill i{display:block;height:100%;width:0;border-radius:inherit;background:var(--c);box-shadow:inset 0 3px 0 rgba(255,255,255,.28);transition:width 600ms var(--ease-out)}
+.big-xp{display:flex;align-items:baseline;gap:8px;font:800 44px/1 var(--display)}
+.big-xp span:last-child{font:800 16px/1 var(--body);color:var(--ink-3)}
+.team-mini ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:15px}
+.team-mini li{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px/1 var(--display);background:var(--c);flex:none}
+.textbtn{appearance:none;background:none;border:0;padding:6px 0;min-height:44px;color:var(--ink-3);font:700 14px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* intro */
+.intro{border:2px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;margin-bottom:24px}
+.intro .course{font:800 14px/1.3 var(--body);color:var(--ink-3);margin-bottom:6px}
+.intro h1{font-size:clamp(28px,3.2vw,38px);margin-bottom:8px}
+.intro p{color:var(--ink-2);max-width:56ch;margin:0}
+.intro .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:16px}
+.intro .stats{display:none}
+
+/* ---------- the path ---------- */
+.unit{margin:0 0 56px}
+.nodes li:first-child{margin-top:-8px}
+.banner{position:sticky;top:16px;z-index:5;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:18px 20px 18px 24px;border-radius:var(--r);background:var(--c);color:var(--fg,#fff);box-shadow:0 4px 0 var(--c-d)}
+.banner small{display:block;font:800 13px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.banner h2{font-size:clamp(22px,2.6vw,28px);margin-top:4px}
+.banner .btn{--c:rgba(255,255,255,.16);--c-d:rgba(0,0,0,.18);--fg:inherit;border:2px solid rgba(255,255,255,.45);min-height:48px;padding:0 16px;font-size:14px;flex:none}
+.unit[data-u="2"] .banner .btn{--c:rgba(255,255,255,.3);border-color:rgba(29,39,51,.35)}
+.unit[data-u="1"]{--c:var(--u1);--c-d:var(--u1-d);--t:var(--u1-t);--ink-u:var(--u1-ink)}
+.unit[data-u="2"]{--c:var(--u2);--c-d:var(--u2-d);--t:var(--u2-t);--ink-u:var(--u2-ink);--fg:var(--ink)}
+.unit[data-u="3"]{--c:var(--u3);--c-d:var(--u3-d);--t:var(--u3-t);--ink-u:var(--u3-ink)}
+.nodes{list-style:none;margin:0;padding:72px 0 0;display:flex;flex-direction:column;align-items:center;gap:26px}
+.nodes li{transform:translateX(calc(var(--x) * var(--step,52px)));display:flex;flex-direction:column;align-items:center;width:220px}
+.node{position:relative;appearance:none;border:0;cursor:pointer;width:80px;height:76px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 7px 0 var(--c-d);transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out);-webkit-tap-highlight-color:transparent}
+.unit[data-u="2"] .node{color:var(--ink)}
+.node .i{width:36px;height:36px;stroke-width:2.4}
+.node:active{transform:translateY(7px);box-shadow:0 0 0 var(--c-d)}
+.node.chest,.node.trophy{background:var(--gold);color:var(--ink);box-shadow:0 7px 0 var(--gold-d);border-radius:22px}
+.node.chest:active,.node.trophy:active{box-shadow:0 0 0 var(--gold-d)}
+.node .tick{position:absolute;right:-8px;top:-8px;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--ink);display:none;place-items:center;border:3px solid var(--ground)}
+.node .tick .i{width:20px;height:20px;stroke-width:3.4}
+.node.is-done .tick{display:grid}
+.node.chest.is-done .tick,.node.trophy.is-done .tick{background:var(--ok);color:#fff}
+.node::after{content:"";position:absolute;inset:-9px;border-radius:inherit;border:4px solid var(--gold);opacity:0;pointer-events:none}
+.node.is-done::after{opacity:1}
+.node.chest.is-done::after,.node.trophy.is-done::after{border-color:var(--ok)}
+.node.burst::before{content:"";position:absolute;inset:-9px;border-radius:inherit;border:4px solid var(--gold);animation:burst 700ms var(--ease-out) forwards;pointer-events:none}
+@keyframes burst{from{transform:scale(1);opacity:1}to{transform:scale(1.7);opacity:0}}
+.node-label{margin-top:16px;text-align:center;font:800 15px/1.25 var(--body);color:var(--ink)}
+.node-label span{display:block;font:800 12px/1.3 var(--body);color:var(--ink-u);letter-spacing:.04em}
+.next-tag{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ground);color:var(--ink-u);border:2px solid var(--line-2);border-radius:12px;padding:6px 12px;font:800 13px/1 var(--body);letter-spacing:.05em;text-transform:uppercase}
+.next-tag::after{content:"";position:absolute;top:100%;left:50%;width:12px;height:12px;background:var(--ground);border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2);transform:translate(-50%,-6px) rotate(45deg)}
+@media (hover:hover){.node:hover{filter:brightness(1.07)}}
+
+/* static sections */
+.sec{margin-top:24px;padding-top:40px;border-top:2px solid var(--line)}
+.sec>h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
+.sec>p{color:var(--ink-2)}
+.members{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.members li{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;font:800 16px/1.3 var(--body)}
+.members .av{width:48px;height:48px;font-size:17px}
+.members small{display:block;font:700 13px/1.3 var(--body);color:var(--ink-3)}
+.course-dl{margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.course-dl div{background:var(--soft);border-radius:14px;padding:14px 16px}
+.course-dl dt{font:700 13px/1.2 var(--body);color:var(--ink-3)}
+.course-dl dd{margin:4px 0 0;font:800 15px/1.3 var(--body)}
+.refs ol{margin:20px 0 0;padding-left:26px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.refs li{margin-bottom:10px;padding-left:4px;overflow-wrap:anywhere}
+.refs li::marker{font-weight:800;color:var(--ink-3)}
+footer.site{margin-top:48px;padding-top:24px;border-top:2px solid var(--line);font-size:14px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* ---------- mobile chrome ---------- */
+.mbar,.tabs{display:none}
+
+/* ---------- dialogs ---------- */
+dialog{border:0;padding:0;color:var(--ink);background:var(--ground)}
+dialog::backdrop{background:rgba(29,39,51,.55)}
+dialog[open]{animation:dlg-in 220ms var(--ease-out)}
+@keyframes dlg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#leccion{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0}
+#leccion[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.l-top{display:flex;align-items:center;gap:16px;max-width:1000px;width:100%;margin:0 auto;padding:22px 24px 10px}
+.iconbtn{appearance:none;border:0;background:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:var(--ink-3);cursor:pointer;flex:none}
+@media (hover:hover){.iconbtn:hover{background:var(--soft);color:var(--ink)}}
+.l-progress{flex:1;height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+.l-progress i{display:block;height:100%;width:0;border-radius:inherit;background:var(--c,var(--u1));box-shadow:inset 0 4px 0 rgba(255,255,255,.3);transition:width 400ms var(--ease-out)}
+.l-xp{display:flex;align-items:center;gap:6px;font:800 16px/1 var(--display);color:var(--ink)}
+.l-xp .i{fill:var(--gold);stroke:var(--gold-d);stroke-width:1.6;width:22px;height:22px}
+.l-body{overflow:auto;padding:16px 24px 32px}
+.l-inner{max-width:680px;margin:0 auto}
+.l-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:6px 12px;border-radius:10px;background:var(--t,var(--u1-t));color:var(--ink-u,var(--u1-ink));font:800 13px/1 var(--body);letter-spacing:.04em}
+.l-body h3{font-size:clamp(26px,3.2vw,34px);margin-bottom:16px}
+.l-body h4{font-size:20px;margin:22px 0 10px}
+.l-body ul,.l-body ol{padding-left:22px;margin:0 0 14px}
+.l-body li{margin-bottom:8px}
+.l-body li::marker{color:var(--ink-3)}
+.l-body code{font:600 .9em/1 ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:6px}
+.l-body abbr{text-decoration:underline dotted;text-underline-offset:3px}
+.cite{color:var(--ink-3);font-weight:700;white-space:nowrap}
+figure{margin:20px 0;border:2px solid var(--line);border-radius:var(--r);padding:16px}
+figure svg{display:block;width:100%;height:auto;font-family:var(--body)}
+figcaption{margin-top:10px;font-size:14px;color:var(--ink-3)}
+.tbl-wrap{overflow-x:auto;margin:16px 0 18px;border:2px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+th{font:800 13px/1.2 var(--body);text-align:left;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);background:var(--soft);padding:12px 14px}
+td{padding:12px 14px;border-top:2px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800;white-space:nowrap}
+.keys{margin-top:18px;background:var(--t,var(--u1-t));border-radius:var(--r);padding:18px 20px}
+.keys h4{margin:0 0 8px;font-size:18px}
+.keys ul{margin:0}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:st}
+.steps li{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;counter-increment:st;font-size:15px;line-height:1.35}
+.steps li::before{content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c,var(--u3));color:#fff;font:800 14px/1 var(--display)}
+.steps b{display:block;font-weight:800}
+/* blog mock */
+.mock{border:2px solid var(--line);border-radius:var(--r);overflow:hidden;margin:16px 0;font-size:14px}
+.mock-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--u2);color:var(--ink);font:800 16px/1.2 var(--display)}
+.mock-bar small{font:700 12px var(--body)}
+.mock-grid{display:grid;grid-template-columns:minmax(0,1fr) 150px}
+.mock-posts{padding:6px 16px}
+.mock-post{padding:12px 0;border-bottom:2px solid var(--line)}
+.mock-post:last-child{border-bottom:0}
+.mock-post .d{font:700 12px var(--body);color:var(--ink-3)}
+.mock-post b{display:block;font-weight:800;font-size:15px;margin:2px 0}
+.mock-post .f{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px;font:700 12px var(--body);color:var(--ink-3)}
+.mock aside{background:var(--soft);padding:12px 14px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:12px}
+.mock aside b{display:flex;align-items:center;gap:6px;font-weight:800}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--u2-t);color:var(--u2-ink);font:800 12px var(--body)}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font:800 11px/1 var(--body);flex:none}
+.legend{list-style:none;padding:0}
+.legend li{display:flex;gap:10px;align-items:flex-start}
+.legend .pin{margin-top:3px}
+
+/* questions */
+.q-title{font-size:clamp(24px,3vw,30px)}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opt{appearance:none;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:58px;text-align:left;padding:12px 16px;border-radius:16px;background:var(--ground);border:2px solid var(--line-2);box-shadow:0 4px 0 var(--line-2);color:var(--ink);font:700 16px/1.35 var(--body);transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out),background-color 160ms var(--ease-out),border-color 160ms var(--ease-out);-webkit-tap-highlight-color:transparent}
+.opt:active:not([disabled]){transform:translateY(4px);box-shadow:0 0 0 var(--line-2)}
+.opt .n{flex:none;width:30px;height:30px;border-radius:10px;border:2px solid var(--line-2);display:grid;place-items:center;font:800 14px/1 var(--display);color:var(--ink-3)}
+.opt[aria-pressed="true"]{background:var(--u1-t);border-color:#7fb0ea;box-shadow:0 4px 0 #7fb0ea;color:var(--u1-ink)}
+.opt[aria-pressed="true"] .n{border-color:#7fb0ea;color:var(--u1-ink)}
+.opt.right{background:var(--ok-t);border-color:#7ccf9d;box-shadow:0 4px 0 #7ccf9d;color:var(--ok)}
+.opt.wrong{background:var(--bad-t);border-color:#f0a59d;box-shadow:0 4px 0 #f0a59d;color:var(--bad)}
+.opt.right .n{border-color:#7ccf9d;color:var(--ok)}
+.opt.wrong .n{border-color:#f0a59d;color:var(--bad)}
+.opt[disabled]{cursor:default}
+@media (hover:hover){.opt:not([disabled]):hover{background:var(--soft)}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.match .col-m{display:grid;gap:12px;align-content:start}
+.match .opt{justify-content:center;text-align:center;min-height:64px}
+.match .opt.matched{opacity:.55;background:var(--ok-t);border-color:#7ccf9d;box-shadow:0 4px 0 #7ccf9d;color:var(--ok)}
+.match .opt.miss{background:var(--bad-t);border-color:#f0a59d;box-shadow:0 4px 0 #f0a59d;color:var(--bad)}
+.hint{margin-top:14px;font-size:15px;color:var(--ink-3)}
+/* end screen */
+.end{text-align:center;padding-top:6vh}
+.end .medal{width:120px;height:120px;margin:0 auto 22px;border-radius:32px;background:var(--gold);color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 0 var(--gold-d)}
+.end .medal .i{width:60px;height:60px;stroke-width:2.2}
+.end h3{font-size:clamp(30px,4vw,40px)}
+.tiles{display:flex;justify-content:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+.tile{min-width:150px;border-radius:16px;border:2px solid var(--c);overflow:hidden;text-align:center}
+.tile small{display:block;background:var(--c);color:var(--fg,#fff);font:800 13px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:9px 10px}
+.tile b{display:block;font:800 28px/1 var(--display);padding:16px 10px}
+/* footer */
+.l-foot{border-top:2px solid var(--line);background:var(--ground);transition:background-color 200ms var(--ease-out),border-color 200ms var(--ease-out)}
+.l-foot-in{max-width:1000px;margin:0 auto;padding:20px 24px calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.l-foot .fb{display:flex;gap:14px;align-items:flex-start;min-height:52px}
+.l-foot .fb[hidden]{display:none}
+.fb-ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ground);display:grid;place-items:center}
+.fb-ic .i{width:28px;height:28px;stroke-width:3}
+.fb .fb-h{font:800 22px/1.15 var(--display);margin:2px 0 4px}
+.fb p{margin:0;font-size:15px;line-height:1.45;max-width:60ch}
+.l-foot .btn{min-width:180px;margin-left:auto}
+.l-foot.is-ok{background:var(--ok-t);border-color:var(--ok-t)}
+.l-foot.is-ok .fb{color:var(--ok)}
+.l-foot.is-bad{background:var(--bad-t);border-color:var(--bad-t)}
+.l-foot.is-bad .fb{color:var(--bad)}
+/* guide */
+#guia{width:min(640px,calc(100vw - 32px));max-height:min(86vh,860px);border-radius:var(--r-lg);overflow:hidden}
+#guia[open]{display:flex;flex-direction:column}
+.g-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 18px 24px;background:var(--c);color:var(--fg,#fff)}
+.g-head h2{font-size:26px}
+.g-head .iconbtn{color:inherit}
+.g-body{overflow:auto;padding:8px 24px 24px}
+.g-body section{padding:16px 0;border-bottom:2px solid var(--line)}
+.g-body section:last-child{border-bottom:0}
+.g-body h3{font-size:20px;margin-bottom:8px}
+.g-body ul{margin:0 0 12px;padding-left:22px}
+.g-body li{margin-bottom:6px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- breakpoints ---------- */
+@media (max-width:1180px){
+  .app{grid-template-columns:96px minmax(0,1fr)}
+  .side{display:none}
+  .rail{padding:24px 12px;align-items:center}
+  .brand div,.nav a span,.rail-foot{display:none}
+  .brand{padding:0}
+  .nav a{width:60px;justify-content:center;padding:0}
+  .intro .stats{display:flex;margin-top:18px;gap:22px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .app{display:block}
+  .rail{display:none}
+  .mbar{display:flex;position:sticky;top:0;z-index:20;height:var(--mbar);align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:var(--ground);border-bottom:2px solid var(--line)}
+  .mbar .roundel{width:44px;height:44px;font-size:18px;border-radius:13px}
+  .mbar .stats{gap:18px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--tabs) + env(safe-area-inset-bottom));padding:6px 8px env(safe-area-inset-bottom);background:var(--ground);border-top:2px solid var(--line)}
+  .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;border:2px solid transparent;color:var(--ink-3);font:800 12px/1 var(--body);text-decoration:none}
+  .tabs a[aria-current="true"]{background:var(--u1-t);border-color:#9ec3ee;color:var(--u1-ink)}
+  main{padding:20px 16px calc(var(--tabs) + 40px)}
+  html{scroll-padding-top:calc(var(--mbar) + 16px)}
+  .intro{padding:16px 18px;margin-bottom:18px}
+  .intro .course{display:none}
+  .intro p{font-size:15px;line-height:1.5}
+  .intro .row{margin-top:12px}
+  .nodes{padding-top:60px}
+  .intro .stats{display:none}
+  .intro .row .btn{width:100%}
+  .banner{top:calc(var(--mbar) + 10px);padding:14px 14px 14px 18px}
+  .banner .btn span{display:none}
+  .banner .btn{width:52px;padding:0}
+  .nodes{--step:40px}
+  .nodes li{width:180px}
+  .l-top{padding:14px 16px 8px;gap:10px}
+  .l-body{padding:12px 16px 24px}
+  .l-foot-in{flex-direction:column;align-items:stretch;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .l-foot .btn{width:100%;min-width:0}
+  .fb-ic{width:40px;height:40px}
+  .mock-grid{grid-template-columns:1fr}
+  .match .opt{font-size:15px;padding:10px}
+  td:first-child{white-space:normal}
+  #guia{width:100vw;max-width:none;margin:auto 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0}
+}
+</style>
+</head>
+<body data-impeccable-ignore="hard-offset-shadow">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.3 6.2 15.8M13.2 7.3l4.6 8.5M7.5 18h9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.2 8.2 5.8 8.2-5.8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h10.5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"/><path d="M19.5 8.5h.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5l-3-2.5h-3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8.5h10M7 12h10M7 15.5h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5 4 20z"/><path d="m13.5 7 3 3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M14.5 9v11"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path d="M3.5 20h5v-5h5v-5h5V4.5"/><path d="M15.5 4.5h3v3"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4.5 19.5 10-10M13 8l2.5-2.5 3 3L16 11"/><path d="M8 3.5v3M6.5 5h3M19 14.5v3M17.5 16h3"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h3.5L14 18.5v-13L6.5 10H3z"/><path d="M17 9.2a4 4 0 0 1 0 5.6M19.6 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3 11a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8.5H3z"/><path d="M3 12.5h18"/><rect x="10" y="11" width="4" height="4.5" rx="1"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5.5a4 4 0 0 1-8 0V4z"/><path d="M8 6.2H5.5a3 3 0 0 0 2.8 4.3M16 6.2h2.5a3 3 0 0 1-2.8 4.3M12 13.5v3.5M8.5 20.5h7M9.8 17h4.4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.2a5 5 0 0 1 5.3 5"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M9 8h6M9 11.5h6"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 4.5 14h7l-1 7.5 9-12h-7z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+</svg>
+
+<header class="mbar">
+  <a class="brand" href="#ruta" aria-label="Tema 4, ir a la ruta"><span class="roundel" aria-hidden="true">T4</span></a>
+  <div class="stats">
+    <span class="stat xp" title="Puntos"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><span data-xp>0</span><span class="sr"> puntos</span></span>
+    <span class="stat done" title="Completadas"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-done>0/15</span><span class="sr"> completadas</span></span>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="rail">
+    <a class="brand" href="#ruta">
+      <span class="roundel" aria-hidden="true">T4</span>
+      <div><b>Ruta del Tema 4</b><small>Tecnologías de la Información</small></div>
+    </a>
+    <nav aria-label="Secciones">
+      <ul class="nav">
+        <li><a href="#ruta" data-sec="ruta" aria-label="Ruta de lecciones"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg><span>Ruta</span></a></li>
+        <li><a href="#examen-final" data-sec="examen-final" aria-label="Examen final"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg><span>Examen</span></a></li>
+        <li><a href="#equipo" data-sec="equipo" aria-label="Equipo"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Equipo</span></a></li>
+        <li><a href="#fuentes" data-sec="fuentes" aria-label="Fuentes"><svg class="i" aria-hidden="true"><use href="#i-quote"/></svg><span>Fuentes</span></a></li>
+      </ul>
+    </nav>
+    <p class="rail-foot">Instituto Tecnológico de Valladolid · TecNM</p>
+  </aside>
+
+  <main id="contenido">
+    <div class="col">
+      <section class="intro" aria-labelledby="titulo">
+        <p class="course">Tecnologías de la Información · Tema 4</p>
+        <h1 id="titulo">Internet, blogs y diseño de páginas web</h1>
+        <p>12 lecciones cortas, 2 repasos y un examen final, todas abiertas. Cada lección termina con preguntas que se califican al momento.</p>
+        <div class="stats">
+          <span class="stat xp"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><span data-xp>0</span>&nbsp;puntos</span>
+          <span class="stat done"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-done>0/15</span>&nbsp;completadas</span>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="continuar">Empezar la primera lección</button>
+        </div>
+      </section>
+
+      <div id="ruta" aria-label="Ruta de lecciones"></div>
+      <noscript><p>Esta ruta necesita JavaScript para abrir las lecciones. El equipo y las fuentes aparecen abajo.</p></noscript>
+
+      <section class="sec" id="equipo" aria-labelledby="equipoT">
+        <h2 id="equipoT">Equipo que creó esta página</h2>
+        <p>Página elaborada como evaluación del Tema 4 de la asignatura Tecnologías de la Información.</p>
+        <ul class="members">
+          <li><span class="av" style="--c:var(--u1)" aria-hidden="true">KN</span><span>Nuñez de la Rosa Kris<small>Integrante del equipo</small></span></li>
+          <li><span class="av" style="--c:var(--u2-ink)" aria-hidden="true">JP</span><span>Pool Uicab Joseli Guadalupe<small>Integrante del equipo</small></span></li>
+          <li><span class="av" style="--c:var(--u3)" aria-hidden="true">JR</span><span>Rosado Gomez Julia Joselyn<small>Integrante del equipo</small></span></li>
+          <li><span class="av" style="--c:var(--ink)" aria-hidden="true">AE</span><span>Euan Tec Angélica Belén<small>Integrante del equipo</small></span></li>
+        </ul>
+        <dl class="course-dl">
+          <div><dt>Institución</dt><dd>Instituto Tecnológico de Valladolid · TecNM</dd></div>
+          <div><dt>Asignatura</dt><dd>Tecnologías de la Información</dd></div>
+          <div><dt>Fecha</dt><dd>Diciembre de 2026</dd></div>
+        </dl>
+      </section>
+
+      <section class="sec refs" id="fuentes" aria-labelledby="fuentesT">
+        <h2 id="fuentesT">Fuentes consultadas</h2>
+        <p>Libros y artículos científicos en español siempre que fue posible; las normas técnicas (RFC del IETF, W3C, ISO) solo existen en inglés. Formato APA, 7.ª edición.</p>
+        <ol>
+          <li>Beerli Palacio, A., y Martín Santana, J. D. (2010). La eficacia de la publicidad on-line en el contexto de los blogs. <i>Cuadernos de Gestión, 10</i>(n.º especial), 17–42. <a href="https://doi.org/10.5295/cdg.100186ab">https://doi.org/10.5295/cdg.100186ab</a></li>
+          <li>Berners-Lee, T. (1989). <i>Information management: A proposal</i>. CERN. <a href="https://www.w3.org/History/1989/proposal.html">https://www.w3.org/History/1989/proposal.html</a></li>
+          <li>Berners-Lee, T., y Fischetti, M. (2000). <i>Tejiendo la red: el inventor del World Wide Web nos descubre su origen</i>. Siglo XXI.</li>
+          <li>Blázquez Resino, J. J., Molina Collado, A., Esteban Talaya, Á., y Martín-Consuegra Navarro, D. (2008). Análisis de la eficacia publicitaria en Internet. <i>Investigaciones Europeas de Dirección y Economía de la Empresa, 14</i>(1), 159–176. <a href="https://doi.org/10.1016/S1135-2523(12)60017-3">https://doi.org/10.1016/S1135-2523(12)60017-3</a></li>
+          <li>Cohen, B. (2003). Incentives build robustness in BitTorrent. En <i>Workshop on Economics of Peer-to-Peer Systems</i>. University of California, Berkeley.</li>
+          <li>Ducoffe, R. H. (1996). Advertising value and advertising on the Web. <i>Journal of Advertising Research, 36</i>(5), 21–35.</li>
+          <li>Feather, C. (2006). <i>Network News Transfer Protocol (NNTP)</i> (RFC 3977). IETF. <a href="https://doi.org/10.17487/RFC3977">https://doi.org/10.17487/RFC3977</a></li>
+          <li>Fielding, R., Nottingham, M., y Reschke, J. (Eds.). (2022). <i>HTTP semantics</i> (RFC 9110). IETF. <a href="https://doi.org/10.17487/RFC9110">https://doi.org/10.17487/RFC9110</a></li>
+          <li>Fondevila-Gascón, J. F., Marqués-Pascual, J., Mir-Bernal, P., y Polo-López, M. (2019). Usos del WhatsApp en el estudiante universitario español. Pros y contras. <i>Revista Latina de Comunicación Social</i>, (74), 308–324. <a href="https://doi.org/10.4185/RLCS-2019-1332">https://doi.org/10.4185/RLCS-2019-1332</a></li>
+          <li>Ford-Hutchinson, P. (2005). <i>Securing FTP with TLS</i> (RFC 4217). IETF. <a href="https://doi.org/10.17487/RFC4217">https://doi.org/10.17487/RFC4217</a></li>
+          <li>Goldfarb, A., y Tucker, C. (2011). Online display advertising: Targeting and obtrusiveness. <i>Marketing Science, 30</i>(3), 389–404. <a href="https://doi.org/10.1287/mksc.1100.0583">https://doi.org/10.1287/mksc.1100.0583</a></li>
+          <li>Hassan, Y., Martín Fernández, F. J., y Iazza, G. (2004). Diseño web centrado en el usuario: usabilidad y arquitectura de la información. <i>Hipertext.net</i>, (2). <a href="https://eprints.rclis.org/8998/">https://eprints.rclis.org/8998/</a></li>
+          <li>Hauben, M., y Hauben, R. (1997). <i>Netizens: On the history and impact of Usenet and the Internet</i>. IEEE Computer Society Press.</li>
+          <li>International Organization for Standardization. (2019). <i>Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems</i> (ISO 9241-210:2019).</li>
+          <li>Klensin, J. (2008). <i>Simple Mail Transfer Protocol</i> (RFC 5321). IETF. <a href="https://doi.org/10.17487/RFC5321">https://doi.org/10.17487/RFC5321</a></li>
+          <li>Kurose, J. F., y Ross, K. W. (2017). <i>Redes de computadoras: un enfoque descendente</i> (7.ª ed.). Pearson.</li>
+          <li>Larrondo Ureta, A. (2005). Presencia del formato weblog en los cibermedios: una aproximación a sus usos y funciones. <i>Revista Latina de Comunicación Social</i>, (60).</li>
+          <li>Leiner, B. M., Cerf, V. G., Clark, D. D., Kahn, R. E., Kleinrock, L., Lynch, D. C., Postel, J., Roberts, L. G., y Wolff, S. (2009). A brief history of the Internet. <i>ACM SIGCOMM Computer Communication Review, 39</i>(5), 22–31. <a href="https://doi.org/10.1145/1629607.1629613">https://doi.org/10.1145/1629607.1629613</a></li>
+          <li>Melnikov, A., y Leiba, B. (2021). <i>Internet Message Access Protocol (IMAP) — Version 4rev2</i> (RFC 9051). IETF. <a href="https://doi.org/10.17487/RFC9051">https://doi.org/10.17487/RFC9051</a></li>
+          <li>Myers, J., y Rose, M. (1996). <i>Post Office Protocol — Version 3</i> (RFC 1939). IETF. <a href="https://doi.org/10.17487/RFC1939">https://doi.org/10.17487/RFC1939</a></li>
+          <li>Nardi, B. A., Whittaker, S., y Bradner, E. (2000). Interaction and outeraction: Instant messaging in action. En <i>Proceedings of the 2000 ACM Conference on Computer Supported Cooperative Work</i> (pp. 79–88). ACM. <a href="https://doi.org/10.1145/358916.358975">https://doi.org/10.1145/358916.358975</a></li>
+          <li>Nielsen, J. (2000). <i>Usabilidad: diseño de sitios web</i>. Prentice Hall.</li>
+          <li>Nottingham, M., y Sayre, R. (Eds.). (2005). <i>The Atom Syndication Format</i> (RFC 4287). IETF. <a href="https://doi.org/10.17487/RFC4287">https://doi.org/10.17487/RFC4287</a></li>
+          <li>Orihuela, J. L. (2006). <i>La revolución de los blogs: cuando las bitácoras se convirtieron en el medio de comunicación de la gente</i>. La Esfera de los Libros.</li>
+          <li>Partridge, C. (2008). The technical development of Internet email. <i>IEEE Annals of the History of Computing, 30</i>(2), 3–29. <a href="https://doi.org/10.1109/MAHC.2008.32">https://doi.org/10.1109/MAHC.2008.32</a></li>
+          <li>Postel, J., y Reynolds, J. (1985). <i>File Transfer Protocol (FTP)</i> (RFC 959). IETF. <a href="https://doi.org/10.17487/RFC0959">https://doi.org/10.17487/RFC0959</a></li>
+          <li>Pressman, R. S., y Maxim, B. R. (2021). <i>Ingeniería del software: un enfoque práctico</i> (9.ª ed.). McGraw-Hill.</li>
+          <li>Resnick, P. (Ed.). (2008). <i>Internet Message Format</i> (RFC 5322). IETF. <a href="https://doi.org/10.17487/RFC5322">https://doi.org/10.17487/RFC5322</a></li>
+          <li>Saint-Andre, P. (2011). <i>Extensible Messaging and Presence Protocol (XMPP): Core</i> (RFC 6120). IETF. <a href="https://doi.org/10.17487/RFC6120">https://doi.org/10.17487/RFC6120</a></li>
+          <li>World Wide Web Consortium. (2023). <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>. W3C. <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a></li>
+        </ol>
+      </section>
+
+      <footer class="site">
+        <span>Tecnologías de la Información · Tema 4 · Instituto Tecnológico de Valladolid</span>
+        <span>Sitio con fines educativos.</span>
+      </footer>
+    </div>
+  </main>
+
+  <aside class="side" aria-label="Tu progreso">
+    <section class="card" aria-labelledby="progT">
+      <h2 id="progT">Tu progreso</h2>
+      <div class="big-xp"><span data-xp>0</span><span>puntos</span></div>
+      <div class="bars" id="bars"></div>
+      <button class="btn wide" type="button" id="continuar2">Empezar la primera lección</button>
+      <button class="textbtn" type="button" id="reiniciar">Reiniciar mi progreso</button>
+    </section>
+    <section class="card team-mini" aria-labelledby="hechoT">
+      <h2 id="hechoT">Hecho por</h2>
+      <ul>
+        <li><span class="av" style="--c:var(--u1)" aria-hidden="true">KN</span>Nuñez de la Rosa Kris</li>
+        <li><span class="av" style="--c:var(--u2-ink)" aria-hidden="true">JP</span>Pool Uicab Joseli Guadalupe</li>
+        <li><span class="av" style="--c:var(--u3)" aria-hidden="true">JR</span>Rosado Gomez Julia Joselyn</li>
+        <li><span class="av" style="--c:var(--ink)" aria-hidden="true">AE</span>Euan Tec Angélica Belén</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#ruta" data-sec="ruta"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg>Ruta</a>
+  <a href="#examen-final" data-sec="examen-final"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg>Examen</a>
+  <a href="#equipo" data-sec="equipo"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Equipo</a>
+  <a href="#fuentes" data-sec="fuentes"><svg class="i" aria-hidden="true"><use href="#i-quote"/></svg>Fuentes</a>
+</nav>
+
+<dialog id="leccion" aria-labelledby="l-title">
+  <div class="l-top">
+    <button class="iconbtn" type="button" id="l-close" aria-label="Salir de la lección"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="l-progress" role="progressbar" aria-label="Avance de la lección" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <span class="l-xp"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><span id="l-xp">0</span><span class="sr"> puntos en esta lección</span></span>
+  </div>
+  <div class="l-body" id="l-body"><div class="l-inner" id="l-inner"></div></div>
+  <div class="l-foot" id="l-foot">
+    <div class="l-foot-in">
+      <div class="fb" id="fb" hidden role="status" aria-live="polite">
+        <span class="fb-ic" id="fb-ic"></span>
+        <div><p class="fb-h" id="fb-h"></p><p id="fb-p"></p></div>
+      </div>
+      <button class="btn" type="button" id="l-next">Continuar</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="guia" aria-labelledby="g-title">
+  <div class="g-head"><h2 id="g-title">Guía</h2><button class="iconbtn" type="button" id="g-close" aria-label="Cerrar la guía"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="g-body" id="g-body"></div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+const ic = (id) => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const cite = (t) => `<span class="cite">(${t})</span>`;
+
+/* ================= CONTENT ================= */
+const FIG_HTTP = `<figure><svg viewBox="0 0 760 210" role="img" aria-label="Diagrama de una petición HTTP: el navegador envía GET a un servidor web y recibe una respuesta 200 OK con el documento HTML.">
+<rect x="10" y="50" width="180" height="110" rx="16" fill="var(--u1-t)" stroke="var(--u1)" stroke-width="3"/>
+<text x="100" y="98" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">Navegador</text>
+<text x="100" y="124" text-anchor="middle" font-size="15" fill="var(--ink-3)">cliente</text>
+<rect x="570" y="50" width="180" height="110" rx="16" fill="var(--ink)"/>
+<text x="660" y="98" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Servidor web</text>
+<text x="660" y="124" text-anchor="middle" font-size="15" fill="#c9d1da">aloja el sitio</text>
+<path d="M200 80 H556" stroke="var(--u1)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M546 71 L560 80 L546 89" stroke="var(--u1)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="380" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="var(--u1-ink)">Petición: GET /index.html</text>
+<path d="M560 130 H204" stroke="var(--ink-3)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M214 121 L200 130 L214 139" stroke="var(--ink-3)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="380" y="160" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink-2)">Respuesta: 200 OK + documento HTML</text>
+</svg><figcaption>El ciclo petición-respuesta de HTTP. Códigos comunes: 200 (correcto), 301 (movido), 404 (no encontrado), 500 (error del servidor).</figcaption></figure>`;
+
+const FIG_MAIL = `<figure><svg viewBox="0 0 860 230" role="img" aria-label="Recorrido de un correo: el cliente del remitente lo envía por SMTP a su servidor, este lo pasa por SMTP al servidor del destinatario, y el destinatario lo descarga con IMAP o POP3.">
+<g font-size="16">
+<rect x="10" y="70" width="150" height="80" rx="14" fill="var(--u1-t)" stroke="var(--u1)" stroke-width="3"/>
+<text x="85" y="104" text-anchor="middle" font-weight="800" fill="var(--ink)">Remitente</text><text x="85" y="128" text-anchor="middle" fill="var(--ink-3)" font-size="14">cliente de correo</text>
+<rect x="240" y="70" width="160" height="80" rx="14" fill="var(--ink)"/>
+<text x="320" y="104" text-anchor="middle" font-weight="800" fill="#fff">Servidor de salida</text><text x="320" y="128" text-anchor="middle" fill="#c9d1da" font-size="14">del remitente</text>
+<rect x="480" y="70" width="160" height="80" rx="14" fill="var(--ink)"/>
+<text x="560" y="104" text-anchor="middle" font-weight="800" fill="#fff">Buzón</text><text x="560" y="128" text-anchor="middle" fill="#c9d1da" font-size="14">del destinatario</text>
+<rect x="720" y="70" width="130" height="80" rx="14" fill="var(--u1-t)" stroke="var(--u1)" stroke-width="3"/>
+<text x="785" y="104" text-anchor="middle" font-weight="800" fill="var(--ink)">Destinatario</text><text x="785" y="128" text-anchor="middle" fill="var(--ink-3)" font-size="14">cliente de correo</text>
+</g>
+<g stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M164 110 H228" stroke="var(--u1)"/><path d="M220 102 L232 110 L220 118" stroke="var(--u1)"/>
+<path d="M404 110 H468" stroke="var(--u1)"/><path d="M460 102 L472 110 L460 118" stroke="var(--u1)"/>
+<path d="M714 110 H648" stroke="var(--u3)"/><path d="M656 102 L644 110 L656 118" stroke="var(--u3)"/>
+</g>
+<g font-size="15" font-weight="800" text-anchor="middle">
+<text x="198" y="56" fill="var(--u1-ink)">SMTP</text><text x="438" y="56" fill="var(--u1-ink)">SMTP</text><text x="680" y="56" fill="var(--u3-ink)">IMAP / POP3</text>
+</g>
+<text x="430" y="202" text-anchor="middle" font-size="15" fill="var(--ink-3)">SMTP empuja el mensaje hacia el buzón; IMAP o POP3 lo traen al lector.</text>
+</svg><figcaption>Ruta de un mensaje de correo electrónico y los protocolos de cada tramo.</figcaption></figure>`;
+
+const FIG_FTP = `<figure><svg viewBox="0 0 760 200" role="img" aria-label="FTP usa dos conexiones entre cliente y servidor: una de control en el puerto 21 para comandos y otra de datos para el archivo.">
+<rect x="10" y="40" width="170" height="120" rx="16" fill="var(--u1-t)" stroke="var(--u1)" stroke-width="3"/>
+<text x="95" y="96" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">Cliente FTP</text>
+<text x="95" y="122" text-anchor="middle" font-size="14" fill="var(--ink-3)">p. ej. FileZilla</text>
+<rect x="580" y="40" width="170" height="120" rx="16" fill="var(--ink)"/>
+<text x="665" y="96" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Servidor FTP</text>
+<text x="665" y="122" text-anchor="middle" font-size="14" fill="#c9d1da">hospedaje web</text>
+<path d="M186 76 H574" stroke="var(--ink-3)" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/>
+<text x="380" y="62" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink-2)">Control · puerto 21 · USER, PASS, LIST, RETR</text>
+<path d="M186 126 H574" stroke="var(--u1)" stroke-width="10" stroke-linecap="round"/>
+<text x="380" y="164" text-anchor="middle" font-size="16" font-weight="800" fill="var(--u1-ink)">Datos · el archivo viaja aquí</text>
+</svg><figcaption>Las dos conexiones de FTP: órdenes por un canal y contenido por otro.</figcaption></figure>`;
+
+const FIG_AD = `<figure><svg viewBox="0 0 760 220" role="img" aria-label="Modelo de valor publicitario de Ducoffe: la información y el entretenimiento aumentan el valor del anuncio, la irritación lo reduce.">
+<g font-size="17" font-weight="800">
+<rect x="10" y="10" width="220" height="56" rx="14" fill="var(--u3-t)" stroke="var(--u3)" stroke-width="3"/><text x="120" y="44" text-anchor="middle" fill="var(--ink)">Información</text>
+<rect x="10" y="82" width="220" height="56" rx="14" fill="var(--u3-t)" stroke="var(--u3)" stroke-width="3"/><text x="120" y="116" text-anchor="middle" fill="var(--ink)">Entretenimiento</text>
+<rect x="10" y="154" width="220" height="56" rx="14" fill="var(--bad-t)" stroke="var(--bad)" stroke-width="3"/><text x="120" y="188" text-anchor="middle" fill="var(--ink)">Irritación</text>
+<rect x="520" y="70" width="230" height="80" rx="16" fill="var(--ink)"/><text x="635" y="106" text-anchor="middle" fill="#fff">Valor del anuncio</text>
+<text x="635" y="131" text-anchor="middle" fill="#c9d1da" font-size="14" font-weight="600">percibido por el usuario</text>
+</g>
+<g stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M234 38 C380 38 380 100 508 100" stroke="var(--u3)"/><path d="M500 92 L512 100 L500 108" stroke="var(--u3)"/>
+<path d="M234 110 H508" stroke="var(--u3)"/><path d="M500 102 L512 110 L500 118" stroke="var(--u3)"/>
+<path d="M234 182 C380 182 380 120 508 120" stroke="var(--bad)"/><path d="M500 112 L512 120 L500 128" stroke="var(--bad)"/>
+</g>
+<g font-size="24" font-weight="800"><text x="378" y="60" fill="var(--u3-ink)">+</text><text x="378" y="102" fill="var(--u3-ink)">+</text><text x="380" y="176" fill="var(--bad)">−</text></g>
+</svg><figcaption>Modelo de valor publicitario en la Web, a partir de Ducoffe (1996).</figcaption></figure>`;
+
+const tbl = (head, rows) => `<div class="tbl-wrap"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const UNITS = [
+ {u:1, code:'Unidad 4.1', title:'Servicios de Internet', lead:'Internet es la red de redes; los servicios son lo que la gente hace con ella.', lessons:[
+  {id:'l410', code:'4.1', title:'Internet y sus servicios', icon:'net',
+   keys:['Internet es una red mundial de redes que usan TCP/IP.','Los servicios funcionan sobre Internet, cada uno con su propio protocolo.','Casi todos siguen el modelo cliente-servidor.'],
+   steps:[
+    {t:'read', h:'Una red de redes', html:`<p>Internet es una red mundial de redes de computadoras que se comunican con un mismo conjunto de reglas, la familia de protocolos <abbr title="Transmission Control Protocol / Internet Protocol">TCP/IP</abbr>. Nació como ARPANET a finales de los años sesenta y adoptó TCP/IP el 1 de enero de 1983 ${cite('Leiner et al., 2009')}.</p><p>Sobre esa red funcionan los <strong>servicios</strong>: aplicaciones que siguen un protocolo propio para ofrecer algo concreto, como ver páginas, enviar correo o pasar archivos. Casi todos usan el modelo <strong>cliente-servidor</strong>: un programa cliente pide algo y un programa servidor lo entrega ${cite('Kurose y Ross, 2017')}.</p><p>En esta unidad recorrerás cinco servicios: la Web, el correo electrónico, la mensajería instantánea, el envío y descarga de archivos y los grupos de noticias.</p>`},
+    {t:'mc', q:'¿Qué conjunto de protocolos comparten todas las redes de Internet?', o:['HTTP','TCP/IP','FTP','SMTP'], a:1, e:'Internet adoptó TCP/IP el 1 de enero de 1983 (Leiner et al., 2009).'},
+    {t:'mc', q:'En el modelo cliente-servidor, ¿quién entrega lo que se pide?', o:['El cliente','El servidor','El usuario','El cable de red'], a:1, e:'El cliente pide y el servidor responde con lo solicitado.'}
+   ]},
+  {id:'s411', code:'4.1.1', title:'World Wide Web', icon:'globe',
+   keys:['La Web es un servicio; Internet es la red que lo transporta.','HTML da forma, URL da dirección y HTTP transporta.','Navegador (cliente) y servidor web hablan por peticiones y respuestas.'],
+   steps:[
+    {t:'read', h:'La Web no es Internet', html:`<p>La World Wide Web (WWW o simplemente <em>la Web</em>) es un sistema de documentos enlazados entre sí que se consultan a través de Internet. La propuso <strong>Tim Berners-Lee</strong> en el CERN en marzo de 1989, como una forma de compartir información entre investigadores ${cite('Berners-Lee, 1989')}. Web e Internet no son lo mismo: la Web es uno de los servicios que funcionan sobre Internet.</p><h4>Sus tres piezas</h4><ul><li><strong>HTML</strong> (HyperText Markup Language): el lenguaje con el que se escriben las páginas y sus hipervínculos.</li><li><strong>URL</strong> (Uniform Resource Locator): la dirección única de cada recurso, por ejemplo <code>https://www.w3.org/</code>.</li><li><strong>HTTP</strong> (HyperText Transfer Protocol): el protocolo con el que el navegador pide un recurso y el servidor lo responde ${cite('Fielding et al., 2022')}. Su versión segura, HTTPS, cifra la comunicación con TLS.</li></ul>`},
+    {t:'read', h:'Pedir y responder', html:`${FIG_HTTP}<p>El primer sitio web se publicó en el CERN en 1991 y, en 1994, Berners-Lee fundó el <strong>World Wide Web Consortium (W3C)</strong>, organismo que desarrolla los estándares abiertos de la Web, como HTML, CSS y las pautas de accesibilidad ${cite('Berners-Lee y Fischetti, 2000')}.</p>`},
+    {t:'mc', q:'¿Cuál es la diferencia entre Internet y la World Wide Web?', o:['Son lo mismo con distinto nombre','La Web es un servicio que funciona sobre Internet','Internet es un servicio de la Web','La Web solo sirve para el correo'], a:1, e:'Internet es la red; la Web es uno de los servicios que viajan por ella, junto con el correo o FTP.'},
+    {t:'mc', q:'¿Qué pieza de la Web es la dirección única de cada recurso?', o:['HTML','URL','HTTP','W3C'], a:1, e:'La URL identifica dónde está cada recurso, por ejemplo https://www.w3.org/.'},
+    {t:'mc', q:'¿Qué significa el código de respuesta 404?', o:['Correcto','Movido','No encontrado','Error del servidor'], a:2, e:'404 indica que el servidor no encontró el recurso pedido.'}
+   ]},
+  {id:'s412', code:'4.1.2', title:'Correo electrónico', icon:'mail',
+   keys:['El correo es asíncrono: no exige que ambos estén conectados al mismo tiempo.','SMTP envía; IMAP y POP3 reciben.','El correo web (Gmail, Outlook) es un cliente de correo que funciona dentro del navegador.'],
+   steps:[
+    {t:'read', h:'Mensajes que esperan', html:`<p>El correo electrónico permite enviar mensajes escritos, con archivos adjuntos, a uno o varios destinatarios que los leen cuando quieren: es una comunicación <strong>asíncrona</strong>. Ray Tomlinson envió en 1971, en ARPANET, los primeros mensajes entre computadoras distintas y eligió el símbolo <code>@</code> para separar el usuario del equipo ${cite('Partridge, 2008')}.</p><p>Una dirección como <code>alumno@valladolid.tecnm.mx</code> tiene dos partes: el <strong>usuario</strong> antes de la arroba y el <strong>dominio</strong> que recibe el correo después de ella.</p>`},
+    {t:'read', h:'El viaje de un correo', html:`${FIG_MAIL}${tbl(['Protocolo','Qué hace','Norma'],[['SMTP','Envía y retransmite mensajes entre servidores.','RFC 5321 (Klensin, 2008)'],['POP3','Descarga los mensajes al equipo y, por lo general, los borra del servidor.','RFC 1939 (Myers y Rose, 1996)'],['IMAP','Lee los mensajes en el servidor y los mantiene sincronizados entre varios dispositivos.','RFC 9051 (Melnikov y Leiba, 2021)'],['Formato del mensaje','Define encabezados (De, Para, Asunto, Fecha) y cuerpo.','RFC 5322 (Resnick, 2008)']])}`},
+    {t:'match', q:'Relaciona cada protocolo con lo que hace', pairs:[['SMTP','Envía entre servidores'],['POP3','Descarga y suele borrar del servidor'],['IMAP','Sincroniza en varios dispositivos']]},
+    {t:'mc', q:'¿Qué protocolo se usa para ENVIAR un correo electrónico entre servidores?', o:['IMAP','POP3','SMTP','HTTP'], a:2, e:'SMTP envía y retransmite; IMAP y POP3 sirven para recibir.'}
+   ]},
+  {id:'s413', code:'4.1.3', title:'Mensajería instantánea', icon:'chat',
+   keys:['Correo: asíncrono. Mensajería: tiempo real con presencia.','IRC (1988) es uno de sus antecedentes más importantes.','XMPP es el estándar abierto; el cifrado de extremo a extremo protege la privacidad.'],
+   steps:[
+    {t:'read', h:'Conversar en tiempo real', html:`<p>La mensajería instantánea permite conversar por texto <strong>en tiempo real</strong> con personas conectadas. A diferencia del correo, es <strong>síncrona</strong> o casi síncrona y suele mostrar la <strong>presencia</strong>: si el contacto está en línea, ausente o escribiendo.</p><p>Sus antecedentes son el comando <code>talk</code> de los sistemas Unix y el <abbr title="Internet Relay Chat">IRC</abbr>, creado en 1988 para salas de conversación. A mediados de los noventa llegaron programas como ICQ y MSN Messenger, y hoy dominan las aplicaciones móviles que además envían voz, imagen, video y documentos.</p>`},
+    {t:'read', h:'Cómo funciona y para qué se usa', html:`<ul><li>El cliente se conecta a un servidor que conoce la lista de contactos y su estado.</li><li>Los mensajes pasan por el servidor, que los entrega al instante o los guarda si el contacto está desconectado.</li><li><strong>XMPP</strong> es un protocolo abierto y estandarizado para mensajería y presencia ${cite('Saint-Andre, 2011')}; muchas aplicaciones comerciales usan protocolos propios.</li><li>El <strong>cifrado de extremo a extremo</strong> hace que solo emisor y receptor puedan leer el contenido, ni siquiera el servidor.</li></ul><p>Un estudio de campo en oficinas encontró que la mensajería también sirve para negociar si la otra persona está disponible antes de llamarla, lo que los autores llamaron <em>outeraction</em> ${cite('Nardi et al., 2000')}. En el ámbito hispano, una encuesta a 332 estudiantes universitarios españoles analizó para qué usan WhatsApp y qué ventajas y desventajas le encuentran ${cite('Fondevila-Gascón et al., 2019')}.</p>`},
+    {t:'mc', q:'¿Qué distingue a la mensajería instantánea del correo electrónico?', o:['Es asíncrona','Funciona en tiempo real y muestra la presencia','No necesita Internet','Solo permite texto'], a:1, e:'La mensajería es en tiempo real y muestra si el contacto está disponible.'},
+    {t:'mc', q:'¿Qué protocolo abierto se usa para mensajería y presencia?', o:['XMPP','NNTP','FTP','POP3'], a:0, e:'XMPP es el estándar abierto para mensajería y presencia (Saint-Andre, 2011).'}
+   ]},
+  {id:'s414', code:'4.1.4', title:'Envío y descarga de archivos', icon:'swap',
+   keys:['Subir = upload; descargar = download.','FTP: control en el puerto 21 y un canal aparte para datos.','Para contraseñas y datos sensibles, usar FTPS o SFTP.'],
+   steps:[
+    {t:'read', h:'Subir y descargar', html:`<p><strong>Subir</strong> (<em>upload</em>) es enviar un archivo de tu equipo a un servidor; <strong>descargar</strong> (<em>download</em>) es traerlo del servidor a tu equipo. El protocolo clásico para hacerlo es <strong>FTP</strong> (File Transfer Protocol), definido en 1985 ${cite('Postel y Reynolds, 1985')}.</p><p>FTP usa <strong>dos conexiones</strong>: una de <strong>control</strong> (puerto 21) para los comandos, como iniciar sesión o listar carpetas, y otra de <strong>datos</strong> para el archivo en sí. Es muy usado para publicar sitios web en un servidor de hospedaje.</p>${FIG_FTP}`},
+    {t:'read', h:'Otras formas de pasar archivos', html:tbl(['Forma','Cómo funciona','Seguridad'],[['FTP','Cliente-servidor con dos conexiones.','Sin cifrado: usuario y contraseña viajan en texto claro.'],['FTPS',`FTP protegido con TLS ${cite('Ford-Hutchinson, 2005')}.`,'Cifrado.'],['SFTP','Transferencia sobre una conexión SSH.','Cifrado.'],['HTTP/HTTPS','Descarga directa desde un enlace en el navegador.','Cifrado con HTTPS.'],['P2P (BitTorrent)',`Los usuarios comparten partes del archivo entre sí, sin un servidor central que lo entregue todo ${cite('Cohen, 2003')}.`,'Depende del cliente; el origen del archivo debe verificarse.'],['Nube','Servicios de almacenamiento que sincronizan y comparten carpetas con un enlace.','Cifrado en tránsito; acceso con cuenta.']])},
+    {t:'mc', q:'¿Por qué puerto viajan los comandos de una sesión FTP?', o:['80','25','443','21'], a:3, e:'FTP usa el puerto 21 para la conexión de control y otra conexión aparte para los datos.'},
+    {t:'mc', q:'Necesitas subir archivos con tu contraseña de forma segura. ¿Qué usas?', o:['FTP','SFTP','Un enlace HTTP sin cifrar','Un grupo de noticias'], a:1, e:'SFTP (y también FTPS) cifra la transferencia; FTP envía la contraseña en texto claro.'}
+   ]},
+  {id:'s415', code:'4.1.5', title:'Grupos de noticias', icon:'news',
+   keys:['Usenet (1979): foros distribuidos entre muchos servidores.','Se leen con NNTP y se organizan por jerarquías como comp.* o sci.*.','Son el antecedente de los foros y comunidades en línea.'],
+   steps:[
+    {t:'read', h:'Foros antes de los foros', html:`<p>Los grupos de noticias (<em>newsgroups</em>) son foros de discusión públicos organizados por temas, donde los usuarios publican artículos y responden a otros. Forman parte de <strong>Usenet</strong>, creada en 1979 por los estudiantes Tom Truscott y Jim Ellis, de la Universidad de Duke, y Steve Bellovin, de la Universidad de Carolina del Norte ${cite('Hauben y Hauben, 1997')}.</p><p>No dependen de un único servidor: los mensajes se <strong>copian de servidor en servidor</strong> hasta repartirse por toda la red. Los usuarios los leen con un lector de noticias que se comunica con el servidor mediante <strong>NNTP</strong>, el Network News Transfer Protocol ${cite('Feather, 2006')}.</p>`},
+    {t:'read', h:'Nombres que van de lo general a lo particular', html:`<p>Cada grupo tiene un nombre jerárquico separado por puntos. Las ocho jerarquías principales, conocidas como el <em>Big 8</em>, son:</p>${tbl(['Jerarquía','Tema','Ejemplo'],[['comp.*','Computación','<code>comp.lang.python</code>'],['sci.*','Ciencias','<code>sci.physics</code>'],['rec.*','Recreación y pasatiempos','<code>rec.music</code>'],['soc.*','Sociedad y cultura','<code>soc.culture.mexican</code>'],['humanities.*','Humanidades','<code>humanities.lit</code>'],['news.*','La propia Usenet','<code>news.announce</code>'],['talk.*','Debates','<code>talk.politics</code>'],['misc.*','Varios','<code>misc.education</code>']])}<p>Usenet fue el antecedente directo de los foros web, las listas de discusión y las comunidades actuales, y en ella se popularizaron las FAQ (preguntas frecuentes) y las normas de cortesía conocidas como <em>netiqueta</em>.</p>`},
+    {t:'match', q:'Relaciona cada jerarquía con su tema', pairs:[['comp.*','Computación'],['sci.*','Ciencias'],['rec.*','Recreación']]},
+    {t:'mc', q:'¿Con qué protocolo se comunica un lector de noticias con el servidor?', o:['NNTP','SMTP','HTTP','IMAP'], a:0, e:'NNTP es el Network News Transfer Protocol (Feather, 2006).'}
+   ]},
+  {id:'r41', code:'Repaso', title:'Repaso de la unidad 4.1', icon:'chest', kind:'chest'}
+ ]},
+ {u:2, code:'Unidad 4.2', title:'Blogs', lead:'Un sitio que se escribe por entregas y se lee de la más nueva a la más antigua.', lessons:[
+  {id:'s42a', code:'4.2', title:'¿Qué es un blog?', icon:'pen',
+   keys:['Blog = weblog = bitácora: entradas en orden cronológico inverso.','El término weblog surgió en 1997 y la forma corta blog en 1999.','Los blogs influyeron en el periodismo, la empresa, la educación y la política.'],
+   steps:[
+    {t:'read', h:'Lo más nuevo, primero', html:`<p>Un <strong>blog</strong> (de <em>weblog</em>, bitácora web) es un sitio que se actualiza con frecuencia y cuyas publicaciones, llamadas <strong>entradas</strong> o <em>posts</em>, aparecen en <strong>orden cronológico inverso</strong>: la más reciente primero.</p><p>El término <em>weblog</em> lo acuñó Jorn Barger en 1997 y la forma corta <em>blog</em> surgió en 1999, el mismo año en que herramientas como Blogger permitieron publicar sin saber programar ${cite('Larrondo Ureta, 2005; Orihuela, 2006')}. En español también se le llama <em>bitácora</em> o <em>cuaderno de bitácora</em>.</p>`},
+    {t:'read', h:'¿Por qué importan los blogs?', html:`<p>Los blogs nacieron como diarios personales, pero pronto se convirtieron en un medio de comunicación de la gente, con impacto en el periodismo, la empresa, la educación y la política ${cite('Orihuela, 2006')}.</p><p>Los propios medios de comunicación adoptaron el formato: Larrondo Ureta (2005) analizó cómo los cibermedios, es decir, los periódicos y medios digitales, incorporaron el weblog y qué usos y funciones le dieron.</p>`},
+    {t:'mc', q:'¿En qué orden aparecen las entradas de un blog?', o:['Alfabético','Cronológico inverso: la más reciente primero','Por número de comentarios','Al azar'], a:1, e:'El orden cronológico inverso es la característica que define a un blog.'},
+    {t:'mc', q:'¿Quién acuñó el término weblog en 1997?', o:['Tim Berners-Lee','Jorn Barger','Ray Tomlinson','Tom Truscott'], a:1, e:'Jorn Barger acuñó weblog en 1997; la forma corta blog surgió en 1999.'}
+   ]},
+  {id:'s42b', code:'4.2', title:'Partes y tipos de blog', icon:'layout',
+   keys:['Permalink, comentarios, etiquetas y RSS son sus piezas características.','Hay blogs personales, educativos, corporativos, temáticos y microblogs.','WordPress, Blogger y Medium permiten publicar sin escribir código.'],
+   steps:[
+    {t:'read', h:'Las partes de un blog', html:`<div class="mock" role="img" aria-label="Ejemplo de blog con entradas en orden cronológico inverso, etiquetas, comentarios, enlace permanente y una barra lateral con archivo y suscripción."><div class="mock-bar">Bitácora de TI <small>blog de ejemplo</small></div><div class="mock-grid"><div class="mock-posts"><div class="mock-post"><div class="d"><span class="pin">1</span> 12 de noviembre</div><b>Qué aprendí configurando mi primer servidor FTP</b><div class="f"><span class="tag">redes</span><span><span class="pin">3</span> 4 comentarios</span><span><span class="pin">2</span> Enlace permanente</span></div></div><div class="mock-post"><div class="d">5 de noviembre</div><b>IMAP o POP3: cuál conviene en el celular</b><div class="f"><span class="tag">correo</span><span>2 comentarios</span></div></div></div><aside><div><b><span class="pin">4</span> Archivo</b>Noviembre (2) · Octubre (5)</div><div><b><span class="pin">5</span> Suscribirse</b>RSS / Atom</div></aside></div></div><ol class="legend"><li><span class="pin">1</span><span><strong>Entradas fechadas</strong>, de la más reciente a la más antigua.</span></li><li><span class="pin">2</span><span><strong>Enlace permanente</strong> (<em>permalink</em>): una URL fija para cada entrada, que permite citarla.</span></li><li><span class="pin">3</span><span><strong>Comentarios</strong>: los lectores responden y se forma una conversación.</span></li><li><span class="pin">4</span><span><strong>Archivo y etiquetas</strong>: organizan las entradas por fecha y por tema.</span></li><li><span class="pin">5</span><span><strong>Sindicación</strong>: con RSS o Atom ${cite('Nottingham y Sayre, 2005')}, los lectores reciben las entradas nuevas sin visitar el sitio.</span></li></ol>`},
+    {t:'read', h:'Tipos y plataformas', html:`<ul><li><strong>Personal</strong>: diario, viajes, aficiones.</li><li><strong>Educativo</strong>: un docente o grupo publica material, tareas y reflexiones del curso.</li><li><strong>Corporativo</strong>: una empresa comunica noticias y conocimiento a sus clientes.</li><li><strong>Temático o profesional</strong>: especializado en tecnología, ciencia, cocina, etc.</li><li><strong>Microblog</strong>: entradas muy cortas y frecuentes, como en las redes sociales.</li></ul><p>WordPress, Blogger y Medium son ejemplos de servicios que ofrecen plantillas, editor visual, comentarios y alojamiento. Así cualquier persona publica sin escribir código, lo que conecta este tema con los asistentes de diseño de la lección 4.3.2.</p>`},
+    {t:'match', q:'Relaciona cada parte del blog con su función', pairs:[['Enlace permanente','URL fija de cada entrada'],['Etiquetas','Organizan por tema'],['RSS / Atom','Avisan de entradas nuevas']]},
+    {t:'mc', q:'¿Qué tipo de blog publica entradas muy cortas y frecuentes?', o:['Corporativo','Microblog','Educativo','Personal'], a:1, e:'El microblog se basa en entradas breves y frecuentes, como en las redes sociales.'}
+   ]},
+  {id:'r42', code:'Repaso', title:'Repaso de la unidad 4.2', icon:'chest', kind:'chest'}
+ ]},
+ {u:3, code:'Unidad 4.3', title:'Diseño de páginas web', lead:'Planear, construir y medir un sitio que alguien quiera usar.', lessons:[
+  {id:'l430', code:'4.3', title:'Qué es diseñar para la Web', icon:'target',
+   keys:['Diseñar es organizar la información, no solo elegir colores.','La usabilidad es el criterio central.','El sitio debe ser accesible y funcionar en cualquier dispositivo.'],
+   steps:[
+    {t:'read', h:'Más que colores', html:`<p>Diseñar una página web no es solo decidir colores: es organizar la información, construir una interfaz fácil de usar, accesible para todas las personas y que funcione en cualquier dispositivo.</p><p>La <strong>usabilidad</strong>, es decir, que el visitante logre lo que busca con facilidad, es el criterio central ${cite('Nielsen, 2000; Hassan et al., 2004')}. En esta unidad verás cómo se planea un sitio, con qué herramientas se construye y qué cambió en la publicidad gracias a la Web.</p>`},
+    {t:'mc', q:'¿Cuál es el criterio central del diseño web según Nielsen (2000)?', o:['Que tenga muchas animaciones','La usabilidad: que el visitante logre lo que busca con facilidad','Usar la mayor cantidad de colores','Que cargue solo en computadora'], a:1, e:'La usabilidad pone al visitante y su objetivo en el centro.'}
+   ]},
+  {id:'s431', code:'4.3.1', title:'Metodología y requerimientos', icon:'steps',
+   keys:['Metodología: análisis, planeación, diseño, desarrollo, pruebas y publicación.','Requerimientos funcionales (qué hace) y no funcionales (cómo se comporta).','Diseñar con y para los usuarios, y de forma accesible.'],
+   steps:[
+    {t:'read', h:'Fases para no improvisar', html:`<p>Una <strong>metodología</strong> es un conjunto ordenado de fases para construir el sitio sin improvisar. La ingeniería web retoma el proceso general de la ingeniería de software: comunicación, planeación, modelado, construcción y despliegue, en ciclos que se repiten ${cite('Pressman y Maxim, 2021')}.</p><ol class="steps" aria-label="Fases de la metodología de diseño web"><li><span><b>Análisis</b>objetivo, público y requerimientos</span></li><li><span><b>Planeación</b>mapa del sitio, contenidos y tiempos</span></li><li><span><b>Diseño</b>bocetos, prototipo e interfaz</span></li><li><span><b>Desarrollo</b>HTML, CSS, programación y contenido</span></li><li><span><b>Pruebas</b>navegadores, móvil, accesibilidad</span></li><li><span><b>Publicación</b>hospedaje, dominio y mantenimiento</span></li></ol><p>La norma ISO 9241-210 añade un principio clave: diseñar <strong>centrado en las personas</strong>, involucrando a los usuarios y evaluando con ellos en cada ciclo ${cite('ISO, 2019')}. Hassan et al. (2004) proponen un proceso de <strong>diseño web centrado en el usuario</strong> que une usabilidad, accesibilidad y arquitectura de la información.</p>`},
+    {t:'read', h:'Requerimientos', html:`<p>Los requerimientos describen qué debe hacer el sitio y bajo qué condiciones. Se obtienen al inicio, con el cliente y los usuarios, y guían todas las fases.</p>${tbl(['Tipo','Qué describe','Ejemplos'],[['Funcionales','Lo que el sitio debe hacer.','Formulario de contacto, buscador, galería, inicio de sesión.'],['No funcionales','Cómo debe comportarse.','Cargar rápido, verse bien en celular, ser seguro (HTTPS), ser accesible.'],['De contenido','La información que se publicará.','Textos, imágenes, videos, documentos y quién los actualiza.'],['Técnicos','Lo necesario para construirlo y publicarlo.','Editor de código o asistente, navegadores de prueba, hospedaje y dominio.']])}<p>Un requerimiento no funcional que no debe faltar es la <strong>accesibilidad</strong>: las Pautas de Accesibilidad para el Contenido Web (WCAG 2.2) del W3C piden que el contenido sea perceptible, operable, comprensible y robusto, por ejemplo con texto alternativo en imágenes y suficiente contraste ${cite('W3C, 2023')}.</p>`},
+    {t:'mc', q:'«El sitio debe tener un formulario de contacto» es un requerimiento…', o:['Funcional','No funcional','De contenido','Técnico'], a:0, e:'Describe algo que el sitio debe hacer, así que es funcional.'},
+    {t:'mc', q:'«Cargar rápido y verse bien en celular» son requerimientos…', o:['Funcionales','No funcionales','De contenido','Legales'], a:1, e:'Describen cómo debe comportarse el sitio: son no funcionales.'}
+   ]},
+  {id:'s432', code:'4.3.2', title:'Asistentes', icon:'wand',
+   keys:['WYSIWYG: diseñas sobre algo parecido al resultado final.','Editores, constructores, CMS y asistentes con IA son las familias principales.','Rapidez a cambio de menos control sobre el código.'],
+   steps:[
+    {t:'read', h:'Lo que ves es lo que obtienes', html:`<p>Los <strong>asistentes</strong> son herramientas que guían la creación de un sitio paso a paso y generan el código automáticamente. Permiten que personas sin conocimientos de programación publiquen páginas, y que los desarrolladores trabajen más rápido. Su base es el editor <strong>WYSIWYG</strong> (<em>What You See Is What You Get</em>, «lo que ves es lo que obtienes»): se diseña sobre una vista parecida al resultado final.</p>${tbl(['Tipo','Cómo ayuda','Ejemplos'],[['Editores WYSIWYG','Diseño visual con acceso opcional al código.','Adobe Dreamweaver, BlueGriffon'],['Constructores de sitios','Plantillas y bloques que se arrastran; incluyen hospedaje.','Wix, Google Sites, Squarespace'],['Gestores de contenido (CMS)','Separan diseño y contenido; varios autores publican desde un panel.','WordPress, Joomla, Drupal'],['Asistentes con inteligencia artificial','Generan páginas o código a partir de una descripción en lenguaje natural, que después se revisa y ajusta.','Asistentes de código y generadores de sitios']])}`},
+    {t:'read', h:'Ventajas y desventajas', html:`<ul><li><strong>Ventajas</strong>: rapidez, curva de aprendizaje corta, plantillas con buen diseño adaptable al celular y menos errores de sintaxis.</li><li><strong>Desventajas</strong>: menor control sobre el código, páginas más pesadas, dependencia de la plataforma y sitios que se parecen entre sí si no se personalizan.</li></ul><p>Un asistente acelera el trabajo, pero no sustituye las fases de la metodología: sin análisis de requerimientos ni pruebas con usuarios, el resultado puede verse bien y aun así ser difícil de usar.</p>`},
+    {t:'match', q:'Relaciona cada herramienta con su tipo', pairs:[['Dreamweaver','Editor WYSIWYG'],['Wix','Constructor de sitios'],['WordPress','Gestor de contenido']]},
+    {t:'mc', q:'¿Qué significa WYSIWYG?', o:['Lo que ves es lo que obtienes','Web segura y rápida','Un lenguaje de programación','Un protocolo de correo'], a:0, e:'What You See Is What You Get: diseñas sobre una vista parecida al resultado.'}
+   ]},
+  {id:'s433', code:'4.3.3', title:'Impacto en la publicidad', icon:'mega',
+   keys:['La Web hizo la publicidad medible, segmentada e interactiva.','Valor del anuncio = información + entretenimiento − irritación (Ducoffe, 1996).','Demasiada segmentación se percibe como invasión de la privacidad.'],
+   steps:[
+    {t:'read', h:'Medir, dirigir, interactuar', html:`<p>Las páginas web cambiaron la publicidad de tres maneras: los anuncios se pueden <strong>medir</strong> con precisión, se pueden <strong>dirigir</strong> a públicos específicos y permiten la <strong>interacción</strong> inmediata, porque un clic lleva al visitante a comprar, registrarse o pedir información. El primer anuncio de tipo banner apareció en 1994 en el sitio HotWired.</p><p>Ducoffe (1996) estudió cómo perciben los usuarios la publicidad en la Web y propuso que su <strong>valor</strong> depende de tres factores: qué tan <strong>informativa</strong> es, qué tan <strong>entretenida</strong> resulta y cuánta <strong>irritación</strong> provoca.</p>${FIG_AD}`},
+    {t:'read', h:'Formas de publicidad en la Web', html:tbl(['Forma','Qué es'],[['Publicidad gráfica (display)','Banners e imágenes en espacios de otras páginas.'],['Publicidad en buscadores','Anuncios que aparecen junto a los resultados de una búsqueda relacionada.'],['SEO','Optimizar el propio sitio para aparecer en los resultados orgánicos (no pagados).'],['Marketing de contenidos','Atraer clientes con información útil: blogs, guías, videos.'],['Redes sociales','Anuncios segmentados por intereses, edad o ubicación.'],['Correo electrónico','Boletines a personas que aceptaron recibirlos.']])},
+    {t:'read', h:'Medir y equilibrar', html:`<p>Cada visita deja datos: impresiones (cuántas veces se mostró un anuncio), clics, tasa de clics (<abbr title="Click-Through Rate">CTR</abbr>) y conversiones (cuántos visitantes hicieron lo que se buscaba).</p><p>La eficacia no es igual para todos los formatos. Blázquez Resino et al. (2008) encontraron que la actitud del internauta hacia un anuncio depende de qué tanto conoce ese formato publicitario. En los blogs, Beerli Palacio y Martín Santana (2010) vieron que la eficacia cambia según la actitud hacia el blog, el interés en el producto anunciado y el tiempo que dura la visita.</p><p>La segmentación tiene un límite: Goldfarb y Tucker (2011) encontraron que los anuncios muy dirigidos o muy llamativos funcionan bien por separado, pero combinados reducen la intención de compra, porque el usuario los percibe como invasivos para su privacidad.</p>`},
+    {t:'mc', q:'Según Ducoffe (1996), ¿qué reduce el valor de un anuncio en la Web?', o:['La información','El entretenimiento','La irritación','El color'], a:2, e:'Información y entretenimiento suman valor; la irritación lo resta.'},
+    {t:'mc', q:'¿Qué mide la tasa de clics (CTR)?', o:['Los clics que recibe un anuncio respecto a las veces que se mostró','El precio del dominio','La velocidad de carga','El número de comentarios'], a:0, e:'El CTR compara los clics con las impresiones del anuncio.'}
+   ]},
+  {id:'examen-final', code:'Final', title:'Examen del Tema 4', icon:'trophy', kind:'trophy'}
+ ]}
+];
+
+/* flatten */
+const ALL = [];
+UNITS.forEach(U => U.lessons.forEach(L => { L.unit = U; ALL.push(L); }));
+const TOTAL = ALL.length;
+const qsOf = (lessons) => lessons.flatMap(L => (L.steps||[]).filter(s => s.t === 'mc'));
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function stepsFor(L){
+  if (L.kind === 'chest'){
+    const pool = shuffle(qsOf(L.unit.lessons)).slice(0,5);
+    return [{t:'read', h:L.title, html:`<p>${pool.length} preguntas al azar de las lecciones de esta unidad. Si alguna te cuesta, la guía de la unidad tiene los puntos clave.</p>`}, ...pool];
+  }
+  if (L.kind === 'trophy'){
+    const pool = qsOf(ALL);
+    return [{t:'read', h:'Examen del Tema 4', html:`<p>Ocho preguntas al azar de las tres unidades. Al terminar verás tu precisión. Puedes repetirlo cuantas veces quieras: las preguntas cambian.</p>`}, ...shuffle(pool).slice(0,8)];
+  }
+  return L.steps;
+}
+
+/* ================= STATE ================= */
+const KEY = 'ruta-tema4-v1';
+let state = {done:{}, xp:0};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done) state = s; } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+
+/* ================= RENDER PATH ================= */
+const OFF = [0, 0.9, 1.4, 0.9, 0, -0.9, -1.4, -0.9];
+const ruta = document.getElementById('ruta');
+ruta.innerHTML = UNITS.map(U => `
+<section class="unit" data-u="${U.u}" aria-labelledby="u${U.u}t">
+  <div class="banner">
+    <div><small>${U.code}</small><h2 id="u${U.u}t">${U.title}</h2></div>
+    <button class="btn" type="button" data-guide="${U.u}" aria-label="Guía de la ${U.code}">${ic('book')}<span>Guía</span></button>
+  </div>
+  <ol class="nodes">
+    ${U.lessons.map((L,i) => `<li style="--x:${OFF[i % OFF.length]}" ${L.kind==='trophy' ? '' : ''}>
+      <button class="node${L.kind ? ' ' + L.kind : ''}" type="button" id="${L.id}" data-lesson="${L.id}" aria-describedby="${L.id}-lbl">${ic(L.icon)}<span class="tick">${ic('check')}</span></button>
+      <span class="node-label" id="${L.id}-lbl"><span>${L.kind ? L.code : 'Lección ' + L.code}</span>${L.title}</span>
+    </li>`).join('')}
+  </ol>
+</section>`).join('');
+
+function nextLesson(){ return ALL.find(L => !state.done[L.id]) || null; }
+
+function paint(){
+  const done = ALL.filter(L => state.done[L.id]).length;
+  document.querySelectorAll('[data-xp]').forEach(el => { if (!el.dataset.anim) el.textContent = state.xp; });
+  document.querySelectorAll('[data-done]').forEach(el => el.textContent = `${done}/${TOTAL}`);
+  ALL.forEach(L => {
+    const b = document.getElementById(L.id);
+    const d = state.done[L.id];
+    b.classList.toggle('is-done', !!d);
+    b.setAttribute('aria-label', `${L.kind ? L.code : 'Lección ' + L.code}: ${L.title}${d ? ', completada con ' + d.acc + ' % de precisión' : ''}`);
+    b.querySelector('.next-tag')?.remove();
+  });
+  const nx = nextLesson();
+  if (nx){
+    const tag = document.createElement('span'); tag.className = 'next-tag'; tag.setAttribute('aria-hidden','true');
+    tag.textContent = done ? 'Sigue aquí' : 'Empieza aquí';
+    document.getElementById(nx.id).appendChild(tag);
+  }
+  const label = nx ? (done ? `Continuar: ${nx.title}` : 'Empezar la primera lección') : 'Repetir el examen final';
+  ['continuar','continuar2'].forEach(id => document.getElementById(id).textContent = label);
+  document.getElementById('bars').innerHTML = UNITS.map(U => {
+    const n = U.lessons.length, k = U.lessons.filter(L => state.done[L.id]).length;
+    const c = U.u === 1 ? 'var(--u1)' : U.u === 2 ? 'var(--u2)' : 'var(--u3)';
+    return `<div class="bar-row" style="--c:${c}"><span>${U.code} · ${U.title}</span><b>${k}/${n}</b><span class="pill" role="progressbar" aria-label="Avance de ${U.code}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${k}"><i style="width:${(k/n)*100}%"></i></span></div>`;
+  }).join('');
+}
+
+const go = () => { const nx = nextLesson() || ALL[ALL.length - 1]; openLesson(nx.id); };
+document.getElementById('continuar').addEventListener('click', go);
+document.getElementById('continuar2').addEventListener('click', go);
+document.getElementById('reiniciar').addEventListener('click', () => {
+  if (!confirm('¿Borrar tus puntos y lecciones completadas en este navegador?')) return;
+  state = {done:{}, xp:0}; save(); paint();
+});
+ruta.addEventListener('click', e => {
+  const n = e.target.closest('[data-lesson]'); if (n) return openLesson(n.dataset.lesson);
+  const g = e.target.closest('[data-guide]'); if (g) return openGuide(+g.dataset.guide);
+});
+
+/* ================= GUIDE ================= */
+const guia = document.getElementById('guia');
+function openGuide(u){
+  const U = UNITS.find(x => x.u === u);
+  const head = guia.querySelector('.g-head');
+  head.style.setProperty('--c', `var(--u${u})`);
+  head.style.setProperty('--fg', u === 2 ? 'var(--ink)' : '#fff');
+  document.getElementById('g-title').textContent = `Guía de la ${U.code}`;
+  document.getElementById('g-body').innerHTML = `<p style="margin-top:14px;color:var(--ink-2)">${U.lead}</p>` + U.lessons.filter(L => L.keys).map(L => `
+    <section><h3>${L.code} · ${L.title}</h3><ul>${L.keys.map(k => `<li>${k}</li>`).join('')}</ul>
+    <button class="btn ghost" type="button" data-open="${L.id}">Abrir la lección</button></section>`).join('');
+  guia.showModal();
+}
+document.getElementById('g-close').addEventListener('click', () => guia.close());
+guia.addEventListener('click', e => {
+  if (e.target === guia) return guia.close();
+  const b = e.target.closest('[data-open]'); if (b){ guia.close(); openLesson(b.dataset.open); }
+});
+
+/* ================= LESSON PLAYER ================= */
+const dlg = document.getElementById('leccion');
+const inner = document.getElementById('l-inner');
+const body = document.getElementById('l-body');
+const foot = document.getElementById('l-foot');
+const fb = document.getElementById('fb');
+const nextBtn = document.getElementById('l-next');
+const bar = dlg.querySelector('.l-progress');
+let L = null, S = [], idx = 0, picked = null, phase = 'read', correct = 0, asked = 0, earned = 0, origin = null, finished = false;
+
+function openLesson(id){
+  L = ALL.find(x => x.id === id); if (!L) return;
+  origin = document.getElementById(id);
+  S = stepsFor(L); idx = 0; correct = 0; asked = 0; earned = 0; finished = false;
+  const u = L.unit.u;
+  dlg.style.setProperty('--c', `var(--u${u})`);
+  dlg.style.setProperty('--t', `var(--u${u}-t)`);
+  dlg.style.setProperty('--ink-u', `var(--u${u}-ink)`);
+  document.getElementById('l-xp').textContent = 0;
+  if (!dlg.open) dlg.showModal();
+  render();
+}
+
+function setProgress(){
+  const p = Math.round((idx / S.length) * 100);
+  bar.querySelector('i').style.width = p + '%';
+  bar.setAttribute('aria-valuenow', p);
+}
+function setFoot(kind, h, p){
+  foot.classList.remove('is-ok','is-bad');
+  if (!kind){ fb.hidden = true; return; }
+  foot.classList.add(kind === 'ok' ? 'is-ok' : 'is-bad');
+  document.getElementById('fb-ic').innerHTML = ic(kind === 'ok' ? 'check' : 'x');
+  document.getElementById('fb-h').textContent = h;
+  document.getElementById('fb-p').textContent = p || '';
+  fb.hidden = false;
+}
+function setBtn(text, style, disabled){
+  nextBtn.textContent = text;
+  nextBtn.className = 'btn' + (style ? ' ' + style : '');
+  nextBtn.disabled = !!disabled;
+}
+
+function render(){
+  setProgress(); setFoot(null); picked = null; body.scrollTop = 0;
+  const st = S[idx];
+  const kicker = `<span class="l-kicker">${ic(L.icon)}${L.kind ? L.code : 'Lección ' + L.code} · ${L.title}</span>`;
+  if (st.t === 'read'){
+    phase = 'read';
+    inner.innerHTML = `${kicker}<h3 id="l-title">${st.h}</h3>${st.html}`;
+    setBtn('Continuar', '', false);
+  } else if (st.t === 'mc'){
+    phase = 'ask';
+    inner.innerHTML = `${kicker}<h3 class="q-title" id="l-title">${st.q}</h3>
+      <div class="opts" role="group" aria-label="Opciones">${st.o.map((o,i) => `<button class="opt" type="button" aria-pressed="false" data-i="${i}"><span class="n" aria-hidden="true">${i+1}</span><span>${o}</span></button>`).join('')}</div>
+      <p class="hint">Elige una opción y pulsa «Comprobar». También puedes usar las teclas 1 a ${st.o.length}.</p>`;
+    setBtn('Comprobar', '', true);
+  } else if (st.t === 'match'){
+    phase = 'match';
+    const left = st.pairs.map((p,i) => ({txt:p[0], i})), right = shuffle(st.pairs.map((p,i) => ({txt:p[1], i})));
+    inner.innerHTML = `${kicker}<h3 class="q-title" id="l-title">${st.q}</h3>
+      <div class="match"><div class="col-m" role="group" aria-label="Conceptos">${left.map(x => `<button class="opt" type="button" aria-pressed="false" data-side="l" data-i="${x.i}">${x.txt}</button>`).join('')}</div>
+      <div class="col-m" role="group" aria-label="Definiciones">${right.map(x => `<button class="opt" type="button" aria-pressed="false" data-side="r" data-i="${x.i}">${x.txt}</button>`).join('')}</div></div>
+      <p class="hint">Toca un concepto de la izquierda y después su pareja de la derecha.</p>`;
+    st._miss = 0; st._left = st.pairs.length;
+    setBtn('Comprobar', '', true);
+  }
+  inner.querySelector('h3').setAttribute('tabindex','-1');
+  inner.querySelector('h3').focus({preventScroll:true});
+}
+
+inner.addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const st = S[idx];
+  if (phase === 'ask'){
+    inner.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+    picked = +b.dataset.i; nextBtn.disabled = false;
+  } else if (phase === 'match'){
+    const side = b.dataset.side;
+    if (side === 'l'){
+      inner.querySelectorAll('[data-side="l"]').forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+      picked = +b.dataset.i;
+    } else if (picked !== null){
+      const lb = inner.querySelector(`[data-side="l"][data-i="${picked}"]`);
+      if (+b.dataset.i === picked){
+        [lb, b].forEach(o => { o.classList.add('matched'); o.disabled = true; o.setAttribute('aria-pressed','false'); });
+        picked = null; st._left--;
+        if (!st._left){
+          asked++; const ok = st._miss === 0; if (ok){ correct++; addXP(2); }
+          setFoot(ok ? 'ok' : 'bad', ok ? '¡Todo correcto!' : 'Completado', ok ? 'Relacionaste todas las parejas a la primera.' : `Tuviste ${st._miss} ${st._miss === 1 ? 'intento fallido' : 'intentos fallidos'}. Repasa la tabla de la lección.`);
+          setBtn('Continuar', ok ? 'ok' : 'bad', false); phase = 'after'; nextBtn.focus();
+        }
+      } else {
+        st._miss++;
+        b.classList.add('miss'); lb.classList.add('miss');
+        setTimeout(() => { b.classList.remove('miss'); lb.classList.remove('miss'); }, 450);
+      }
+    }
+  }
+});
+
+function addXP(n){ earned += n; document.getElementById('l-xp').textContent = earned; }
+
+function check(){
+  const st = S[idx];
+  asked++;
+  const ok = picked === st.a;
+  inner.querySelectorAll('.opt').forEach(o => { o.disabled = true; const i = +o.dataset.i; if (i === st.a) o.classList.add('right'); else if (i === picked) o.classList.add('wrong'); });
+  if (ok){ correct++; addXP(2); }
+  setFoot(ok ? 'ok' : 'bad', ok ? '¡Correcto!' : `Respuesta correcta: ${st.o[st.a]}`, st.e);
+  setBtn('Continuar', ok ? 'ok' : 'bad', false);
+  phase = 'after'; nextBtn.focus();
+}
+
+function finish(){
+  finished = true;
+  idx = S.length; setProgress(); setFoot(null);
+  const acc = asked ? Math.round((correct / asked) * 100) : 100;
+  const bonus = 10 + (acc === 100 ? 5 : 0);
+  addXP(bonus);
+  const prev = state.done[L.id];
+  const gain = prev ? Math.max(0, earned - prev.xp) : earned;
+  state.xp += gain;
+  state.done[L.id] = {acc: prev ? Math.max(prev.acc, acc) : acc, xp: prev ? Math.max(prev.xp, earned) : earned};
+  save();
+  const medal = L.kind === 'trophy' ? 'trophy' : L.kind === 'chest' ? 'chest' : 'check';
+  inner.innerHTML = `<div class="end"><div class="medal">${ic(medal)}</div>
+    <h3 id="l-title" tabindex="-1">${L.kind === 'trophy' ? '¡Terminaste el examen!' : L.kind === 'chest' ? '¡Repaso completado!' : '¡Lección completada!'}</h3>
+    <p style="color:var(--ink-2)">${L.title}</p>
+    <div class="tiles">
+      <div class="tile" style="--c:var(--gold);--fg:var(--ink)"><small>Puntos</small><b>+${earned}</b></div>
+      <div class="tile" style="--c:var(--ok)"><small>Precisión</small><b>${acc} %</b></div>
+    </div>
+    ${prev ? `<p class="hint">Ya habías completado esta ${L.kind ? 'actividad' : 'lección'}; solo se suman los puntos que superan tu mejor intento.</p>` : ''}</div>`;
+  inner.querySelector('h3').focus({preventScroll:true});
+  setBtn('Volver a la ruta', 'gold', false);
+  phase = 'end';
+}
+
+nextBtn.addEventListener('click', () => {
+  if (phase === 'ask') return check();
+  if (phase === 'end') return dlg.close();
+  if (idx < S.length - 1){ idx++; render(); } else finish();
+});
+
+dlg.addEventListener('keydown', e => {
+  if (phase === 'ask' && /^[1-9]$/.test(e.key)){
+    const b = inner.querySelector(`.opt[data-i="${+e.key - 1}"]`);
+    if (b && !b.disabled){ b.click(); b.focus(); e.preventDefault(); }
+  }
+  if (e.key === 'Enter' && !nextBtn.disabled && !e.target.closest('.opt') && e.target !== nextBtn){
+    e.preventDefault(); nextBtn.click();
+  }
+});
+document.getElementById('l-close').addEventListener('click', () => dlg.close());
+
+dlg.addEventListener('close', () => {
+  paint();
+  if (!origin) return;
+  origin.focus({preventScroll:true});
+  origin.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  if (finished){ celebrate(origin); }
+});
+
+/* the one authored moment: node fills, ring bursts, points tick up */
+function celebrate(node){
+  node.classList.remove('burst'); void node.offsetWidth; node.classList.add('burst');
+  setTimeout(() => node.classList.remove('burst'), 800);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = state.xp, from = Math.max(0, to - earned), t0 = performance.now(), dur = 700;
+  const els = document.querySelectorAll('[data-xp]');
+  els.forEach(el => el.dataset.anim = '1');
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / dur), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    els.forEach(el => el.textContent = v);
+    if (k < 1) requestAnimationFrame(tick); else els.forEach(el => { delete el.dataset.anim; el.textContent = to; });
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ================= NAV STATE ================= */
+const navLinks = document.querySelectorAll('[data-sec]');
+const targets = ['ruta','examen-final','equipo','fuentes'];
+function onScroll(){
+  const line = innerHeight * 0.35;
+  let cur = 'ruta';
+  for (const id of ['equipo','fuentes']){ const el = document.getElementById(id); if (el.getBoundingClientRect().top < line) cur = id; }
+  navLinks.forEach(a => a.setAttribute('aria-current', a.dataset.sec === cur ? 'true' : 'false'));
+}
+addEventListener('scroll', onScroll, {passive:true});
+navLinks.forEach(a => a.addEventListener('click', e => {
+  if (a.dataset.sec === 'examen-final'){
+    e.preventDefault();
+    const n = document.getElementById('examen-final');
+    n.scrollIntoView({block:'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    n.focus({preventScroll:true});
+  }
+}));
+
+paint(); onScroll();
+})();
+</script>
+</body>
+</html>
